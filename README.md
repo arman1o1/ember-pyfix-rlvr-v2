@@ -1,36 +1,3 @@
-language:
-
-* en
-  license: apache-2.0
-  task_categories:
-
-* text-generation
-  tags:
-
-* rlvr
-
-* grpo
-
-* sft
-
-* dpo
-
-* python
-
-* multi-file
-
-* code-repair
-
-* synthetic
-
-* verifiable-rewards
-
-* muse-ember-1.1
-  pretty_name: Ember PyFix RLVR v2
-  size_categories:
-
-* n<1K
-
 # Ember PyFix RLVR v2 (`ember-pyfix-rlvr-v2`)
 
 A **100% deterministically verified** single-file and multi-file Python bug-fixing dataset for **RLVR / GRPO**, **SFT**, and **DPO**, synthesized using Meta's **Muse Ember 1.1** (`muse-ember-1.1`) and independently re-verified via isolated `pytest` execution, AST static safety checks, and `ruff` linting.
@@ -59,29 +26,28 @@ Every environment uses **pure Python 3.10+ standard library** (zero third-party 
 
 ## Files Included
 
-* `ember_pyfix_rlvr_v2.parquet` / `ember_pyfix_rlvr_v2.jsonl`: All **530** unified RLVR environments (`arch_type`, `files_buggy`, `files_reference`, `test_code`, `problem_statement`, `bug_report`, `prompt_messages`, `rollouts`).
+* `data/ember_pyfix_rlvr_v2.parquet` / `data/ember_pyfix_rlvr_v2.jsonl`: All **530** unified RLVR environments (`arch_type`, `files_buggy`, `files_reference`, `test_code`, `problem_statement`, `bug_report`, `prompt_messages`, `rollouts`).
 
-* `ember_pyfix_sft_v2.jsonl`: **530** OpenAI/TRL `messages` rows where every assistant completion passes 100% of hidden `pytest` tests.
+* `data/ember_pyfix_sft_v2.jsonl`: **530** OpenAI/TRL `messages` rows where every assistant completion passes 100% of hidden `pytest` tests.
 
-* `ember_pyfix_dpo_v2.jsonl`: **192** TRL `DPOTrainer` preference pairs (`prompt`, `chosen`, `rejected`, `pair_type`, `chosen_tests_passed`, `rejected_tests_passed`, `total_tests`) where every `chosen` solution passes 100% of hidden tests and every `rejected` solution is syntactically valid but deterministically fails at least 1 hidden test.
+* `data/ember_pyfix_dpo_v2.jsonl`: **192** TRL `DPOTrainer` preference pairs (`prompt`, `chosen`, `rejected`, `pair_type`, `chosen_tests_passed`, `rejected_tests_passed`, `total_tests`) where every `chosen` solution passes 100% of hidden tests and every `rejected` solution is syntactically valid but deterministically fails at least 1 hidden test.
 
-* `dataset_stats_v2.json`: Full generation telemetry, yield, rejection breakdown, and token totals.
+* `data/dataset_stats_v2.json`: Full generation telemetry, yield, rejection breakdown, and token totals.
 
-* `build_ember_rlvr_v2.py` & `seeds_v2.py`: Resumable async multi-file generator and 490-seed curriculum (reads `MODEL_API_KEY` from environment).
+* `scripts/build_ember_rlvr_v2.py` & `scripts/seeds_v2.py`: Resumable async multi-file generator and 490-seed curriculum (reads `MODEL_API_KEY` from environment).
 
 ## Quickstart with Hugging Face `datasets` & TRL
 
-```
+```python
 from datasets import load_dataset
 
 # 1. RLVR / GRPOTrainer environments
-rlvr = load_dataset("parquet", data_files="ember_pyfix_rlvr_v2.parquet", split="train")
+rlvr = load_dataset("parquet", data_files="data/ember_pyfix_rlvr_v2.parquet", split="train")
 print(len(rlvr), rlvr[0]["arch_type"], rlvr[0]["total_tests"])
 
 # 2. SFTTrainer split (530 verified passing completions)
-sft = load_dataset("json", data_files="ember_pyfix_sft_v2.jsonl", split="train")
+sft = load_dataset("json", data_files="data/ember_pyfix_sft_v2.jsonl", split="train")
 
 # 3. DPOTrainer split (192 execution-verified chosen/rejected pairs)
-dpo = load_dataset("json", data_files="ember_pyfix_dpo_v2.jsonl", split="train")
-
+dpo = load_dataset("json", data_files="data/ember_pyfix_dpo_v2.jsonl", split="train")
 ```
