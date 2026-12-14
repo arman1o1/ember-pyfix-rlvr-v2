@@ -1,0 +1,71 @@
+{
+  "dataset_name": "ember-pyfix-rlvr-v2",
+  "generator_model": "muse-ember-1.1",
+  "verified_problems_total": 530,
+  "architecture_counts": {
+    "single_file": 112,
+    "multi_file": 418
+  },
+  "difficulty_counts": {
+    "medium": 255,
+    "hard": 275
+  },
+  "total_verified_unit_tests": 4929,
+  "avg_tests_per_problem": 9.3,
+  "sft_verified_rows": 530,
+  "dpo_verified_rows": 192,
+  "dpo_pair_types": {
+    "on_policy_rollout_pair": 6,
+    "verified_hard_negative_pair": 183,
+    "on_policy_reference_vs_failed_rollout": 3
+  },
+  "rollouts_evaluated": 831,
+  "rollout_pass_rate_pct": 98.07,
+  "v2_seeds_attempted": 490,
+  "v2_rejected": 72,
+  "v2_reject_breakdown": {
+    "stage1_json_parse_fail": 14,
+    "ref_gate_fail": 46,
+    "buggy_gate_fail": 2,
+    "static_test_SyntaxError": 2,
+    "static_buggy_csp_eval.py_Forbidden from-import": 1,
+    "static_buggy_url_norm.py_Forbidden from-import": 1,
+    "static_buggy_url_guard.py_Forbidden from-import": 1,
+    "static_buggy_redirect.py_Forbidden from-import": 1,
+    "missing_or_short_test_code": 1,
+    "static_buggy_index_stage.py_SyntaxError": 1,
+    "static_buggy_openapi_ref.py_Forbidden from-import": 1,
+    "unsafe_filename_test_shard.py": 1
+  },
+  "category_counts": {
+    "algorithms_dp_graphs": 12,
+    "compilers_interpreters_ast": 28,
+    "concurrency_async_schedulers": 35,
+    "concurrency_rate_limiting": 12,
+    "data_pipelines_streaming": 37,
+    "data_structures": 11,
+    "databases_query_execution": 36,
+    "devtools_vcs_build_systems": 34,
+    "distributed_systems_consensus": 38,
+    "finance_accounting_billing": 37,
+    "ml_post_training_infra": 12,
+    "ml_training_inference_systems": 36,
+    "networking_protocols_http": 33,
+    "numerical_finance_datetime": 11,
+    "parsing_serialization": 11,
+    "query_ast_rules": 11,
+    "scientific_geometry_simulation": 33,
+    "security_auth_policy": 33,
+    "security_validation": 11,
+    "storage_engines_indexing": 38,
+    "streaming_etl_pipelines": 12,
+    "text_diff_tokenization": 9
+  },
+  "tokens_verified_runs": {
+    "input": 1890471,
+    "output": 6529943,
+    "reasoning": 2757531,
+    "total": 8420414
+  },
+  "independent_audit_passed_100pct": true
+}

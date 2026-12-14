@@ -1,0 +1,14 @@
+[project]
+name = "ember-pyfix-rlvr-v2"
+version = "2.0.0"
+description = "530 deterministically verified single-file and multi-file Python bug-fixing RLVR, SFT, and DPO tasks"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.27", "pandas>=2.0", "pyarrow>=15.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
